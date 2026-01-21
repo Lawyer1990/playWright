@@ -27,6 +27,12 @@ dependencies {
     implementation "org.junit.jupiter:junit-jupiter-params:${junitVersion}"
 }
 
+task installPlaywright(type: JavaExec) {
+   classpath = sourceSets.test.runtimeClasspath
+   mainClass = 'com.microsoft.playwright.CLI'
+   args = ['install', '--with-deps']
+}
+
 test {
     useJUnitPlatform()
 }
