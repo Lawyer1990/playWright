@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+    id "io.qameta.allure" version "2.11.2"
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+allure {
+    version.set("2.19.0")
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.slf4j:slf4j-simple:2.0.12'
+    implementation 'io.qameta.allure:allure-jsonunit:2.19.0'
+    testImplementation 'io.qameta.allure:allure-junit5:2.19.0'
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    implementation("com.microsoft.playwright:playwright:1.56.0")
+    testImplementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
+    implementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${junitVersion}"
+    testImplementation "org.junit.jupiter:junit-jupiter-params:${junitVersion}"
+    implementation "org.junit.jupiter:junit-jupiter-params:${junitVersion}"
+}
+
+test {
+    useJUnitPlatform()
+}
