@@ -30,7 +30,7 @@ dependencies {
 task installPlaywright(type: JavaExec) {
    classpath = sourceSets.test.runtimeClasspath
    mainClass = 'com.microsoft.playwright.CLI'
-   args = ['install', '--with-deps']
+   args = ['install']
 }
 
 test {

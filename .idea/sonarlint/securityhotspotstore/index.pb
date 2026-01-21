@@ -11,3 +11,6 @@ Q
 !src/main/java/utils/BaseTest.java,d\8\d803a20a393285b1ea739703a90e5c60e1434065
 T
 $src/test/java/tests/JenkinsFile.java,0\e\0e1c04dfad6eeba2aa56788ec9d0db7c12c676f5
+:
+
+.gitignore,a\5\a5cc2925ca8258af241be7e5b0381edf30266302
