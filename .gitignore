@@ -1,6 +1,7 @@
 .gradle
 build/
 .idea
+src/test/resources/downloads
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/
