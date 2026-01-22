@@ -15,6 +15,7 @@ repositories {
 
 configurations {
     agent
+    [compileJava, compileTestJava].options*.encoding = java.nio.charset.StandardCharsets.UTF_8.name()
 }
 
 dependencies {

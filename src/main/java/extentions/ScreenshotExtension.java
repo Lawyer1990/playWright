@@ -5,29 +5,30 @@ import io.qameta.allure.Allure;
 import java.io.ByteArrayInputStream;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.TestWatcher;
-import utils.BaseTest;
 
 public class ScreenshotExtension implements TestWatcher {
 
+  private static final ExtensionContext.Namespace NAMESPACE =
+      ExtensionContext.Namespace.create("PlaywrightExtension");
+
   @Override
   public void testFailed(ExtensionContext context, Throwable cause) {
-    Object instance = context.getRequiredTestInstance();
+    var page = context.getStore(NAMESPACE).get("page", Page.class);
 
-    if (instance instanceof BaseTest test) {
-      Page page = test.getPage();
-
-      if (page != null && !page.isClosed()) {
+    if (page != null && !page.isClosed()) {
+      try {
         byte[] screenshot = page.screenshot(
-            new Page.ScreenshotOptions().setFullPage(true));
+            new Page.ScreenshotOptions().setFullPage(true)
+        );
         Allure.addAttachment(
             "Screenshot on failure",
             "image/png",
             new ByteArrayInputStream(screenshot),
             ".png"
         );
+      } catch (Exception e) {
+        System.err.println("Failed to take screenshot: " + e.getMessage());
       }
-
-      test.closePage(); // закрываем ПОСЛЕ скриншота
     }
   }
 }
